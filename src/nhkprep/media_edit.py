@@ -38,13 +38,11 @@ def remux_keep_ja_en_set_ja_default(media: MediaInfo, execute: bool, in_place: b
         elif t_type in {"subtitles", "subtitle"}:
             lang = _norm_lang((t.get("properties") or {}).get("language"))
             subtitle_ids_all.append(tid)
-            if lang in {"ja", "en"}:
+            if lang == "en":
                 keep_ids.append(tid)
                 subtitle_ids_kept.append(tid)
         # ignore other types (e.g., buttons, etc.)
-    # If we didn’t keep any subtitles due to missing language tags, keep the first subtitle track as a fallback
-    if not subtitle_ids_kept and subtitle_ids_all:
-        keep_ids.append(subtitle_ids_all[0])
+    # Only keep English subtitles - no fallback to avoid non-English subs
 
     if not keep_ids:
         raise RemuxError("No tracks selected to keep (after mkvmerge inspection).")

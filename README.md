@@ -10,7 +10,7 @@ A production-ready Python CLI to prepare Japanese TV/movies (NHK and similar) fo
   - Filename pattern recognition  
   - Content heuristics for Japanese media
   - Confidence scoring and thresholds
-- **Smart Cleaning**: Keep only JA/EN tracks, remux losslessly with `mkvmerge`/`mkvpropedit`
+- **Smart Cleaning**: Keep only EN subtitles and all audio/video tracks, remux losslessly with `mkvmerge`/`mkvpropedit`
 - **Default Management**: Set JA audio as default, manage subtitle defaults
 - **Subtitle Processing**: Normalize subtitles to UTF-8 SRT with sanity checks
 - **Quality Metrics**: Generate training pairs with BLEU/chrF/TER scoring via sacrebleu
